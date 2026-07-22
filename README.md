@@ -17,6 +17,26 @@ python -m pip install numpy pandas matplotlib seaborn scikit-learn scipy neuroHa
 
 For R, we ran the analysis using R version with the following packages
 ```
-c("ggpubr", "MASS", "gamlss", "gamlss.dist", "mgcv", "dplyr", "tidyr", "ggplot2", "readr", "rlang", "data.table", "ggpubr", "rstatix", "patchwork", "ggnewscale","svglite"))
+c("ggpubr", "MASS", "gamlss", "gamlss.dist", "mgcv", "dplyr", "tidyr", "ggplot2", "readr", "rlang", "data.table", "ggpubr", "rstatix", "patchwork", "ggnewscale","svglite", "here")
+```
+
+## Repository structure
+
+```
+notebooks/
+└── 1_harmonize_data.ipynb           # Load raw data, plot demographics, run ComBat harmonization, save harmonized CSVs
+scripts/
+├── 1_run_main_analysis.r                     # Fit GAMLSS normative models on harmonized data -> outputs_indiv/base_analysis
+├── 2_run_fixed_harmonization_ablation.r       # Ablation: normative models under fixed harmonization -> outputs_indiv/base_analysis_fixed_harmo
+├── 3_run_bootstrapping_experiment.r           # Bootstrap experiment across QC tiers and sample sizes -> outputs_indiv/bootstrap_qc
+├── supp_run_iterative_removal.r               # Supplementary: iterative cohort-removal experiment -> outputs_indiv/iterative_removal
+├── supp_harmonize_remove_cohort.py            # Supplementary: build no-dHCP harmonized datasets for the iterative experiment
+└── plots_and_analyses/                        # Plotting and statistics scripts, one per main analysis above
+    ├── 0_plot_harmonization_effect.r          # Figure S3: effect of harmonization on normative curves
+    ├── 1_plot_main.r                          # Figures 6, S5, S7, S8: main analysis centile grid
+    ├── 2_plot_fixed_harmonization.r           # Figures 6, S5: fixed-harmonization ablation comparison
+    ├── 3_plot_bootstrapping.r                 # Figures 7, S6: bootstrapping experiment results
+    ├── 3_statistical_analysis_bootstrapping.r # Table 2, S2: Statistical tests on bootstrapping results
+    └── supp_plot_iterative_removal.r          # Figure S4: iterative cohort-removal results
 ```
 
