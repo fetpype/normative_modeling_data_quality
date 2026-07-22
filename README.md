@@ -24,9 +24,9 @@ c("ggpubr", "MASS", "gamlss", "gamlss.dist", "mgcv", "dplyr", "tidyr", "ggplot2"
 
 ```
 notebooks/
-└── 1_harmonize_data.ipynb           # Load raw data, plot demographics, run ComBat harmonization, save harmonized CSVs
+└── 1_harmonize_data.ipynb                     # Load raw data, plot demographics, run ComBat harmonization, save harmonized CSVs
 scripts/
-├── 1_run_main_analysis.r                     # Fit GAMLSS normative models on harmonized data -> outputs_indiv/base_analysis
+├── 1_run_main_analysis.r                      # Fit GAMLSS normative models on harmonized data -> outputs_indiv/base_analysis
 ├── 2_run_fixed_harmonization_ablation.r       # Ablation: normative models under fixed harmonization -> outputs_indiv/base_analysis_fixed_harmo
 ├── 3_run_bootstrapping_experiment.r           # Bootstrap experiment across QC tiers and sample sizes -> outputs_indiv/bootstrap_qc
 ├── supp_run_iterative_removal.r               # Supplementary: iterative cohort-removal experiment -> outputs_indiv/iterative_removal
